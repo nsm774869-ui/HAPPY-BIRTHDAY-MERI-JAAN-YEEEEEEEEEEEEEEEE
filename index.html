@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+<style>
+body{
+  margin:0;
+  padding:0;
+  font-family: 'Segoe UI', sans-serif;
+  background:black;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  width:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.active{
+  display:flex;
+}
+
+h1, h2{
+  font-size:35px;
+  animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+.glow{
+  animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px pink,0 0 20px red;}
+  to{ text-shadow:0 0 20px red,0 0 30px hotpink;}
+}
+
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  background:red;
+  color:white;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+img{
+  width:250px;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+p{
+  width:85%;
+  max-height:60vh;
+  overflow:auto;
+  font-size:15px;
+  line-height:1.5;
+}
+
+.heart{
+  position:fixed;
+  bottom:-10px;
+  color:red;
+  animation: rise 5s linear infinite;
+}
+
+@keyframes rise{
+  to{
+    transform:translateY(-100vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<audio id="song">
+  <source src="/mnt/data/Afreen Afreen - Dance Mix - Nusrat Fateh Ali Khan.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOCK PAGE -->
+<div class="page active" id="lock">
+  <h1 class="glow">Enter Password 🔐</h1>
+  <input type="password" id="pass" placeholder="Enter password">
+  <button onclick="checkPass()">Unlock</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <h1>Happy Birthday meri jaan 🫠🫀</h1>
+  <button onclick="nextPage('page2')">Next ❤️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h2>Jaan kuch saalo baad aasi pic lege aap ke brithday prr 🫣🫀</h2>
+  <img src="https://embarrassing-orange-qx2i3u0fem.edgeone.app/IMG-20260226-WA0011(1).jpg">
+  <button onclick="nextPage('page3')">Next ❤️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h2>Jaana is song mai meri feeling aap ke liye 🥺🫀</h2>
+  <button onclick="playSong()">Start ❤️</button>
+  <button onclick="nextPage('page4')">Next ❤️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h2 class="glow">Happy Birthday Meri Zindagi 💗</h2>
+  <p>
+Happy Birthday Meri Zindagi, Meri 27 February wali Princess 🎂👑💗
+Aaj ka din sirf tumhara birthday nahi hai… aaj woh din hai jab meri duniya ne pehli saans li thi 🥺💞 ...
+(⚠️ YAHAN APNA FULL PARAGRAPH PASTE KAR DO JO TUMNE DIYA HAI)
+  </p>
+</div>
+
+<script>
+function checkPass(){
+  let p = document.getElementById("pass").value;
+  if(p==="2009"){
+    nextPage("page1");
+  }else{
+    alert("Wrong Password luuuuuuuuuuuuu 👅");
+  }
+}
+
+function nextPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function playSong(){
+  let song=document.getElementById("song");
+  song.currentTime=104; // 1:44
+  song.play();
+  setTimeout(()=>{
+    song.pause();
+  },56000); // 2:40 tak
+}
+
+// hearts
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
